@@ -32,5 +32,29 @@
                 {{ $slot }}
             </main>
         </div>
+
+        <script>
+            window.addEventListener('DOMContentLoaded', function () {
+                window.Echo.channel('system-maintenance')
+                    .listen('SystemMaintenanceEvent', (event) => {
+                        console.log(event)
+                    });
+
+                window.Echo.channel('system-maintenance')
+                    .listen('SystemMaintenanceEvent', (event) => {
+                        let location = document.getElementsByTagName('main')[0];
+                        let div = document.createElement('div');
+                        div.style.width = '100%';
+                        div.style.height = '32px';
+                        div.style.textAlign = 'center';
+                        div.style.lineHeight = '32px';
+                        div.style.background = '#ffab44';
+                        div.innerHTML = 'WARNING: The system will go down for maintenance at ' + event.time + '.';
+                        location.insertBefore(div, location.firstChild);
+                    });
+            });
+
+            
+        </script>
     </body>
 </html>
