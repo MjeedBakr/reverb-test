@@ -69,25 +69,6 @@
         </div>
 
     </div>
-    <script>
-        // JavaScript for showing/hiding the menu
-        const menuButton = document.getElementById('menuButton');
-        const menuDropdown = document.getElementById('menuDropdown');
-
-        menuButton.addEventListener('click', () => {
-            if (menuDropdown.classList.contains('hidden')) {
-                menuDropdown.classList.remove('hidden');
-            } else {
-                menuDropdown.classList.add('hidden');
-            }
-        });
-
-        // Close the menu if you click outside of it
-        document.addEventListener('click', (e) => {
-            if (!menuDropdown.contains(e.target) && !menuButton.contains(e.target)) {
-                menuDropdown.classList.add('hidden');
-            }
-        });
-    </script>
+    <script></script>
 
 </x-app-layout>
